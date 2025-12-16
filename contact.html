@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | BuildMaster Construction</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --dark-navy: #0D1B2A;
+            --yellow: #FFD700;
+            --dark-gray: #333333;
+            --light-gray: #F5F5F5;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-navy);
+            font-weight: 600;
+        }
+
+        /* Header & Navigation */
+        .navbar {
+            background-color: var(--dark-navy) !important;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--yellow) !important;
+        }
+
+        .navbar-brand span {
+            color: var(--white);
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--white) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: color 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--yellow) !important;
+        }
+
+        .navbar-toggler {
+            border-color: var(--yellow);
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 215, 0, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: var(--yellow);
+            color: var(--dark-navy);
+            border: 2px solid #000;
+            font-weight: 600;
+            padding: 12px 30px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #e6c200;
+            color: var(--dark-navy);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--dark-navy);
+            border: 2px solid var(--yellow);
+            font-weight: 600;
+            padding: 12px 30px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light-gray);
+            color: var(--dark-navy);
+            border-color: #e6c200;
+        }
+
+        /* Hero Section */
+        .contact-hero {
+            background: linear-gradient(rgba(13, 27, 42, 0.85), rgba(13, 27, 42, 0.9)), url('https://images.unsplash.com/photo-1487956382158-bb926046304a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 150px 0 100px;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-hero h1 {
+            color: var(--white);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--yellow);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Contact Form */
+        .contact-form-wrapper {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+
+        .contact-form .form-control {
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .contact-form .form-control:focus {
+            border-color: var(--yellow);
+            box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.25);
+        }
+
+        .contact-form textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-form label {
+            font-weight: 600;
+            color: var(--dark-navy);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Contact Info */
+        .contact-info-card {
+            background-color: var(--dark-navy);
+            color: var(--white);
+            border-radius: 10px;
+            padding: 40px;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-info-card h3 {
+            color: var(--yellow);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            background-color: var(--yellow);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .contact-icon i {
+            font-size: 20px;
+            color: var(--dark-navy);
+        }
+
+        .contact-details h5 {
+            color: var(--yellow);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .contact-details p {
+            color: #ddd;
+            margin-bottom: 0;
+        }
+
+        .contact-details a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-details a:hover {
+            color: var(--yellow);
+        }
+
+        /* Business Hours */
+        .business-hours {
+            margin-top: 40px;
+        }
+
+        .business-hours h4 {
+            color: var(--yellow);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .hours-table {
+            width: 100%;
+        }
+
+        .hours-table tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hours-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .hours-table td {
+            padding: 10px 0;
+            color: #ddd;
+        }
+
+        .hours-table td:first-child {
+            font-weight: 500;
+        }
+
+        .hours-table td:last-child {
+            text-align: right;
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 0 0 100px;
+        }
+
+        .map-wrapper {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 100px 0;
+            background-color: var(--light-gray);
+        }
+
+        .accordion-item {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .accordion-button {
+            background-color: var(--white);
+            color: var(--dark-navy);
+            font-weight: 600;
+            padding: 20px;
+            font-size: 1.1rem;
+            border: none;
+            box-shadow: none;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--white);
+            color: var(--dark-navy);
+            border-bottom: 1px solid #ddd;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: var(--yellow);
+        }
+
+        .accordion-button:after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%230D1B2A'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        }
+
+        .accordion-body {
+            padding: 20px;
+            background-color: var(--white);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(rgba(13, 27, 42, 0.9), rgba(13, 27, 42, 0.9)), url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-navy);
+            color: var(--white);
+            padding: 70px 0 30px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--yellow);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-links h5 {
+            color: var(--yellow);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--yellow);
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--yellow);
+            color: var(--dark-navy);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .contact-hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .contact-hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .contact-hero {
+                padding: 120px 0 80px;
+            }
+
+            .contact-form-wrapper,
+            .contact-info-card {
+                padding: 30px;
+            }
+
+            .contact-section,
+            .faq-section,
+            .map-section {
+                padding: 80px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .contact-hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .contact-form-wrapper,
+            .contact-info-card {
+                padding: 25px;
+            }
+
+            .contact-icon {
+                width: 45px;
+                height: 45px;
+                margin-right: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contact-hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-section,
+            .faq-section,
+            .map-section {
+                padding: 60px 0;
+            }
+
+            .contact-form-wrapper,
+            .contact-info-card {
+                padding: 20px;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                padding: 10px 20px;
+                width: 100%;
+            }
+
+            .contact-icon {
+                width: 40px;
+                height: 40px;
+                margin-right: 12px;
+            }
+
+            .contact-details h5 {
+                font-size: 1rem;
+            }
+
+            .map-wrapper iframe {
+                height: 350px;
+            }
+        }
+
+        /* Active Navigation Link */
+        .nav-link.active {
+            color: var(--yellow) !important;
+            font-weight: 600;
+        }
+
+        /* Form Validation */
+        .was-validated .form-control:invalid {
+            border-color: #dc3545;
+        }
+
+        .was-validated .form-control:valid {
+            border-color: #198754;
+        }
+
+        .invalid-feedback {
+            display: none;
+            color: #dc3545;
+            font-size: 0.875em;
+            margin-top: 5px;
+        }
+
+        .was-validated .form-control:invalid~.invalid-feedback {
+            display: block;
+        }
+
+        /* Success Message */
+        .alert-success {
+            background-color: #d1e7dd;
+            border-color: #badbcc;
+            color: #0f5132;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Build<span>Master</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="projects.html">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <!-- <a href="#contact-form" class="btn btn-primary ms-lg-3 mt-3 mt-lg-0">Get Quote</a> -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="contact-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1>Get In Touch With Us</h1>
+                    <p>Have a construction project in mind? Contact BuildMaster Construction today. Our team is ready to
+                        discuss your vision and provide expert guidance for your next building project.</p>
+                    <div class="mt-4">
+                        <a href="#contact-form" class="btn btn-primary me-3">Send Message</a>
+                        <a href="tel:+15551234567" class="btn btn-secondary">Call Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="contact-section" id="contact-form">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="row">
+                <div class="col-lg-7 mb-5 mb-lg-0">
+                    <div class="contact-form-wrapper">
+                        <h3 class="mb-4">Send Us a Message</h3>
+                        <form id="contactForm" class="contact-form" novalidate>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label for="name" class="form-label">Full Name *</label>
+                                        <input type="text" class="form-control" id="name" placeholder="Your Name"
+                                            required>
+                                        <div class="invalid-feedback">Please enter your full name.</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label for="email" class="form-label">Email Address *</label>
+                                        <input type="email" class="form-control" id="email"
+                                            placeholder="your.email@example.com" required>
+                                        <div class="invalid-feedback">Please enter a valid email address.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label for="phone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone" placeholder="(123) 456-7890">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label for="service" class="form-label">Service Interested In *</label>
+                                        <select class="form-control" id="service" required>
+                                            <option value="" disabled selected>Select a service</option>
+                                            <option value="residential">Residential Construction</option>
+                                            <option value="commercial">Commercial Construction</option>
+                                            <option value="renovation">Renovation & Remodeling</option>
+                                            <option value="project-management">Project Management</option>
+                                            <option value="design-build">Design & Build</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                        <div class="invalid-feedback">Please select a service.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="subject" class="form-label">Subject *</label>
+                                <input type="text" class="form-control" id="subject" placeholder="How can we help you?"
+                                    required>
+                                <div class="invalid-feedback">Please enter a subject.</div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="message" class="form-label">Message *</label>
+                                <textarea class="form-control" id="message" rows="5"
+                                    placeholder="Please provide details about your project..." required></textarea>
+                                <div class="invalid-feedback">Please enter your message.</div>
+                            </div>
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="newsletter">
+                                    <label class="form-check-label" for="newsletter">
+                                        Subscribe to our newsletter for updates and tips
+                                    </label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                            <div id="formSuccess" class="alert alert-success mt-4 d-none" role="alert">
+                                <i class="fas fa-check-circle me-2"></i> Thank you for your message! We'll get back to
+                                you within 24 hours.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="contact-info-card">
+                        <h3>Contact Information</h3>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h5>Our Office</h5>
+                                <p>123 Construction Avenue<br>Building City, BC 12345<br>United States</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h5>Phone Number</h5>
+                                <p><a href="tel:+15551234567">(555) 123-4567</a></p>
+                                <p><a href="tel:+15559876543">(555) 987-6543</a> (Fax)</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h5>Email Address</h5>
+                                <p><a href="mailto:info@buildmaster.com">info@buildmaster.com</a></p>
+                                <p><a href="mailto:support@buildmaster.com">support@buildmaster.com</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h5>Emergency Contact</h5>
+                                <p><a href="tel:+15551112222">(555) 111-2222</a></p>
+                                <p>24/7 emergency service available</p>
+                            </div>
+                        </div>
+
+                        <div class="business-hours">
+                            <h4>Business Hours</h4>
+                            <table class="hours-table">
+                                <tr>
+                                    <td>Monday - Friday</td>
+                                    <td>8:00 AM - 6:00 PM</td>
+                                </tr>
+                                <tr>
+                                    <td>Saturday</td>
+                                    <td>9:00 AM - 2:00 PM</td>
+                                </tr>
+                                <tr>
+                                    <td>Sunday</td>
+                                    <td>Emergency Only</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Section -->
+    <div class="map-section">
+        <div class="container">
+            <h2 class="section-title">Find Our Location</h2>
+            <div class="row">
+                <div class="col-12">
+                    <div class="map-wrapper">
+                        <!-- <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.177858804427!2d-73.98784468459418!3d40.70555197933207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a315cdf4c9b%3A0x8b934de5cae6f7a!2s123%20Construction%20Ave%2C%20Brooklyn%2C%20NY%2011201%2C%20USA!5e0!3m2!1sen!2s!4v1619502056985!5m2!1sen!2s"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> -->
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d173452.43003353127!2d85.82792677589437!3d20.234001611721318!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a19a726c8ffc807%3A0x212845f89456a2cd!2sLingaraj%20Temple!5e1!3m2!1sen!2sin!4v1765541288851!5m2!1sen!2sin"
+                            width="800" height="600" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    How long does a typical construction project take?
+                                </button>
+                            </h3>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>The timeline for a construction project varies depending on the scope, size, and
+                                        complexity. A typical residential renovation can take 2-4 months, while a custom
+                                        home build may take 6-12 months. Commercial projects typically range from 8-18
+                                        months. During our initial consultation, we'll provide a detailed timeline based
+                                        on your specific project requirements.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Do you provide free consultations and estimates?
+                                </button>
+                            </h3>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>Yes, we offer free initial consultations and estimates for all prospective
+                                        clients. During the consultation, we'll discuss your project vision,
+                                        requirements, budget, and timeline. Following the consultation, we'll provide a
+                                        detailed, transparent estimate outlining all costs associated with your project.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Are you licensed and insured?
+                                </button>
+                            </h3>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>Absolutely. BuildMaster Construction is fully licensed, bonded, and insured. We
+                                        hold all necessary state and local licenses, and we carry comprehensive
+                                        liability insurance and workers' compensation coverage. We can provide proof of
+                                        insurance and licensing upon request for your peace of mind.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    What is your payment structure?
+                                </button>
+                            </h3>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>Our payment structure is designed to be fair and transparent. Typically, we
+                                        require a deposit to begin work, with progress payments at key milestones
+                                        throughout the project. The final payment is due upon completion and your
+                                        satisfaction. All payment terms are clearly outlined in our contract before any
+                                        work begins.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    Do you offer warranty on your work?
+                                </button>
+                            </h3>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>Yes, we stand behind our work with a comprehensive warranty. All our construction
+                                        projects come with a 2-year workmanship warranty. Additionally, materials we
+                                        install are covered by manufacturer warranties. We provide all warranty details
+                                        in writing as part of our project documentation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <div class="container">
+            <h2>Ready to Start Your Construction Project?</h2>
+            <p>Contact us today for a free consultation and quote. Let's build something amazing together.</p>
+            <div class="mt-4">
+                <a href="#contact-form" class="btn btn-primary me-3">Get Free Quote</a>
+                <a href="tel:+15551234567" class="btn btn-secondary">Call Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <a href="index.html" class="footer-logo">BuildMaster</a>
+                    <p>Building excellence since 1995. We specialize in residential, commercial, and industrial
+                        construction with a commitment to quality, safety, and client satisfaction.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Quick Links</h5>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="services.html">Services</a></li>
+                            <li><a href="projects.html">Projects</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Our Services</h5>
+                        <ul>
+                            <li><a href="services.html">Residential Construction</a></li>
+                            <li><a href="services.html">Commercial Construction</a></li>
+                            <li><a href="services.html">Renovation & Remodeling</a></li>
+                            <li><a href="services.html">Project Management</a></li>
+                            <li><a href="services.html">Sustainable Construction</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="footer-links">
+                        <h5>Contact Info</h5>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt me-2"></i>123 Construction Ave</li>
+                            <li><i class="fas fa-phone me-2"></i>(555) 123-4567</li>
+                            <li><i class="fas fa-envelope me-2"></i>info@buildmaster.com</li>
+                            <li><i class="fas fa-clock me-2"></i>Mon-Fri: 8AM-6PM</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="copyright">
+                        <p>&copy; 2023 BuildMaster Construction. All Rights Reserved. | Designed with <i
+                                class="fas fa-heart" style="color: #FFD700;"></i> for the construction industry.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+
+                    if (targetId === '#') return;
+
+                    e.preventDefault();
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+
+                        // Update active nav link
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+
+                        // Set contact link as active
+                        document.querySelector('.nav-link[href="contact.html"]').classList.add('active');
+                    }
+                });
+            });
+
+            // Make navbar sticky on scroll
+            window.addEventListener('scroll', function () {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 100) {
+                    navbar.classList.add('navbar-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-scrolled');
+                }
+            });
+
+            // Contact Form Validation and Submission
+            const contactForm = document.getElementById('contactForm');
+            const formSuccess = document.getElementById('formSuccess');
+
+            if (contactForm) {
+                // Real-time validation
+                const formInputs = contactForm.querySelectorAll('input, select, textarea');
+                formInputs.forEach(input => {
+                    input.addEventListener('input', function () {
+                        if (this.classList.contains('is-invalid')) {
+                            this.classList.remove('is-invalid');
+                        }
+                    });
+                });
+
+                // Form submission
+                contactForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    // Check if form is valid
+                    let isValid = true;
+
+                    // Reset validation
+                    formInputs.forEach(input => {
+                        input.classList.remove('is-invalid');
+                    });
+
+                    // Validate required fields
+                    const requiredFields = contactForm.querySelectorAll('[required]');
+                    requiredFields.forEach(field => {
+                        if (!field.value.trim()) {
+                            field.classList.add('is-invalid');
+                            isValid = false;
+                        }
+
+                        // Email validation
+                        if (field.type === 'email' && field.value.trim()) {
+                            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                            if (!emailPattern.test(field.value)) {
+                                field.classList.add('is-invalid');
+                                isValid = false;
+                            }
+                        }
+                    });
+
+                    if (isValid) {
+                        // In a real application, you would submit the form data to a server here
+                        // For demo purposes, we'll simulate a successful submission
+
+                        // Show success message
+                        formSuccess.classList.remove('d-none');
+
+                        // Scroll to success message
+                        formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                        // Reset form after 5 seconds
+                        setTimeout(() => {
+                            contactForm.reset();
+                            formSuccess.classList.add('d-none');
+                        }, 8000);
+
+                        // Log form data to console (for demo)
+                        const formData = {
+                            name: document.getElementById('name').value,
+                            email: document.getElementById('email').value,
+                            phone: document.getElementById('phone').value,
+                            service: document.getElementById('service').value,
+                            subject: document.getElementById('subject').value,
+                            message: document.getElementById('message').value,
+                            newsletter: document.getElementById('newsletter').checked
+                        };
+                        console.log('Form submitted:', formData);
+                    }
+                });
+            }
+
+            // Initialize navbar as sticky
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('navbar-scrolled');
+            }
+
+            // Phone number formatting
+            const phoneInput = document.getElementById('phone');
+            if (phoneInput) {
+                phoneInput.addEventListener('input', function (e) {
+                    let value = e.target.value.replace(/\D/g, '');
+
+                    if (value.length > 0) {
+                        value = '(' + value;
+
+                        if (value.length > 4) {
+                            value = value.slice(0, 4) + ') ' + value.slice(4);
+                        }
+
+                        if (value.length > 9) {
+                            value = value.slice(0, 9) + '-' + value.slice(9);
+                        }
+
+                        if (value.length > 14) {
+                            value = value.slice(0, 14);
+                        }
+                    }
+
+                    e.target.value = value;
+                });
+            }
+
+            // Set active nav link for contact page
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === 'contact.html') {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

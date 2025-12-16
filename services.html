@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | BuildMaster Construction</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --dark-navy: #0D1B2A;
+            --yellow: #FFD700;
+            --dark-gray: #333333;
+            --light-gray: #F5F5F5;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-navy);
+            font-weight: 600;
+        }
+
+        /* Header & Navigation */
+        .navbar {
+            background-color: var(--dark-navy) !important;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--yellow) !important;
+        }
+
+        .navbar-brand span {
+            color: var(--white);
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--white) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: color 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--yellow) !important;
+        }
+
+        .nav-link.active {
+            color: var(--white) !important;
+            font-weight: 600;
+        }
+
+        .navbar-toggler {
+            border-color: var(--yellow);
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 215, 0, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: var(--yellow);
+            color: var(--dark-navy);
+            border: 2px solid #000;
+            font-weight: 600;
+            padding: 10px 25px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #e6c200;
+            color: var(--dark-navy);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--dark-navy);
+            border: 2px solid var(--yellow);
+            font-weight: 600;
+            padding: 10px 25px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light-gray);
+            color: var(--dark-navy);
+            border-color: #e6c200;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(13, 27, 42, 0.8), rgba(13, 27, 42, 0.9)), url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 150px 0 100px;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            margin-top: 76px;
+        }
+
+        .hero-section h1 {
+            color: var(--white);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+        }
+
+        /* Section Styling */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--yellow);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-bg {
+            background-color: var(--light-gray);
+            padding: 80px 0;
+        }
+
+        .section-white {
+            background-color: var(--white);
+            padding: 80px 0;
+        }
+
+        /* Service Cards */
+        .service-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            border-top: 4px solid var(--yellow);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            background-color: var(--yellow);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px auto 20px;
+        }
+
+        .service-icon i {
+            font-size: 36px;
+            color: var(--dark-navy);
+        }
+
+        /* Service Detail Cards */
+        .service-detail-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            height: 100%;
+        }
+
+        .service-detail-img {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .service-detail-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .service-detail-card:hover .service-detail-img img {
+            transform: scale(1.05);
+        }
+
+        /* Process Steps */
+        .process-step {
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .process-step:not(:last-child):after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -10%;
+            width: 20%;
+            height: 2px;
+            background-color: var(--yellow);
+            z-index: 1;
+        }
+
+        .step-number {
+            background-color: var(--yellow);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-navy);
+        }
+
+        /* Service Tabs */
+        .service-tabs {
+            margin-bottom: 40px;
+        }
+
+        .service-tabs .nav-tabs {
+            border-bottom: 2px solid #eee;
+            justify-content: center;
+        }
+
+        .service-tabs .nav-link {
+            color: var(--dark-gray);
+            font-weight: 500;
+            border: none;
+            padding: 12px 25px;
+            margin: 0 5px;
+            border-radius: 4px;
+        }
+
+        .service-tabs .nav-link:hover {
+            background-color: rgba(255, 215, 0, 0.1);
+        }
+
+        .service-tabs .nav-link.active {
+            background-color: var(--yellow);
+            color: var(--dark-navy);
+            font-weight: 600;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            background-color: var(--white);
+            padding: 20px;
+            font-weight: 600;
+            color: var(--dark-navy);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            background-color: rgba(255, 215, 0, 0.1);
+        }
+
+        .faq-question.active {
+            background-color: var(--yellow);
+            color: var(--dark-navy);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+            background-color: var(--white);
+        }
+
+        .faq-answer.show {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(rgba(13, 27, 42, 0.9), rgba(13, 27, 42, 0.9)), url('https://images.unsplash.com/photo-1503387769-00f7c6f348c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-navy);
+            color: var(--white);
+            padding: 70px 0 30px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--yellow);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-links h5 {
+            color: var(--yellow);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--yellow);
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--yellow);
+            color: var(--dark-navy);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .process-step:not(:last-child):after {
+                right: -8%;
+                width: 16%;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-section h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-section {
+                padding: 120px 0 80px;
+                min-height: 50vh;
+            }
+
+            .process-step:not(:last-child):after {
+                display: none;
+            }
+
+            .process-step {
+                margin-bottom: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .service-tabs .nav-link {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+
+            .hero-section {
+                margin-top: 68px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .section-bg,
+            .section-white {
+                padding: 60px 0;
+            }
+
+            .service-tabs .nav-link {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+                margin: 0 2px;
+            }
+
+            .cta-section {
+                padding: 70px 0;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .service-tabs .nav-link {
+                padding: 6px 8px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Build<span>Master</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="projects.html">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <!-- <a href="contact.html" class="btn btn-primary ms-lg-3 mt-3 mt-lg-0">Get Quote</a> -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1>Our Construction Services</h1>
+                    <p>Comprehensive building solutions for residential, commercial, and industrial needs. We deliver
+                        excellence in every project, from concept to completion.</p>
+                    <a href="#contact" class="btn btn-primary">Get Free Consultation</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Overview -->
+    <div class="section-white">
+        <div class="container">
+            <h2 class="section-title">Comprehensive Construction Solutions</h2>
+            <p class="text-center mb-5" style="max-width: 800px; margin: 0 auto;">At BuildMaster Construction, we offer
+                a full range of construction services designed to meet the diverse needs of our clients. With over 25
+                years of experience, we combine traditional craftsmanship with modern technology to deliver exceptional
+                results.</p>
+
+            <!-- Service Tabs -->
+            <div class="service-tabs">
+                <ul class="nav nav-tabs justify-content-center" id="serviceTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="residential-tab" data-bs-toggle="tab"
+                            data-bs-target="#residential" type="button" role="tab">Residential</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="commercial-tab" data-bs-toggle="tab" data-bs-target="#commercial"
+                            type="button" role="tab">Commercial</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="renovation-tab" data-bs-toggle="tab" data-bs-target="#renovation"
+                            type="button" role="tab">Renovation</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="management-tab" data-bs-toggle="tab" data-bs-target="#management"
+                            type="button" role="tab">Management</button>
+                    </li>
+                </ul>
+                <div class="tab-content mt-5" id="serviceTabContent">
+                    <!-- Residential Tab -->
+                    <div class="tab-pane fade show active" id="residential" role="tabpanel">
+                        <div class="row">
+                            <div class="col-lg-6 mb-4">
+                                <div class="service-detail-card">
+                                    <div class="service-detail-img">
+                                        <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                                            alt="Custom Home Building">
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <h4>Custom Home Building</h4>
+                                        <p>We specialize in building custom homes that reflect your unique style and
+                                            needs. From initial design to final walkthrough, we manage every detail to
+                                            ensure your vision becomes reality.</p>
+                                        <ul class="mt-3">
+                                            <li>Personalized design consultation</li>
+                                            <li>Site selection and preparation</li>
+                                            <li>Quality materials and craftsmanship</li>
+                                            <li>Project management from start to finish</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 mb-4">
+                                <div class="service-detail-card">
+                                    <div class="service-detail-img">
+                                        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                                            alt="Home Additions">
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <h4>Home Additions & Extensions</h4>
+                                        <p>Expand your living space with expertly designed additions that seamlessly
+                                            integrate with your existing home structure.</p>
+                                        <ul class="mt-3">
+                                            <li>Room additions and expansions</li>
+                                            <li>Second-story additions</li>
+                                            <li>Garage conversions</li>
+                                            <li>Sunrooms and enclosed porches</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Commercial Tab -->
+                    <div class="tab-pane fade" id="commercial" role="tabpanel">
+                        <div class="row">
+                            <div class="col-lg-6 mb-4">
+                                <div class="service-detail-card">
+                                    <div class="service-detail-img">
+                                        <img src="https://images.unsplash.com/photo-1487956382158-bb926046304a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                                            alt="Office Buildings">
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <h4>Office Buildings</h4>
+                                        <p>Construct modern, efficient office spaces that promote productivity and
+                                            reflect your company's brand and values.</p>
+                                        <ul class="mt-3">
+                                            <li>Corporate headquarters</li>
+                                            <li>Co-working spaces</li>
+                                            <li>Professional office suites</li>
+                                            <li>Mixed-use developments</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 mb-4">
+                                <div class="service-detail-card">
+                                    <div class="service-detail-img">
+                                        <img src="https://images.unsplash.com/photo-1494522358652-c549345d2c9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                                            alt="Retail Construction">
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <h4>Retail & Shopping Centers</h4>
+                                        <p>Create inviting retail environments that attract customers and support
+                                            business growth.</p>
+                                        <ul class="mt-3">
+                                            <li>Shopping malls and plazas</li>
+                                            <li>Restaurant and food service facilities</li>
+                                            <li>Boutique retail stores</li>
+                                            <li>Showrooms and galleries</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Renovation Tab -->
+                    <div class="tab-pane fade" id="renovation" role="tabpanel">
+                        <div class="row">
+                            <div class="col-lg-6 mb-4">
+                                <div class="service-detail-card">
+                                    <div class="service-detail-img">
+                                        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                                            alt="Kitchen Remodeling">
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <h4>Kitchen & Bath Remodeling</h4>
+                                        <p>Transform the most important rooms in your home with our expert renovation
+                                            services.</p>
+                                        <ul class="mt-3">
+                                            <li>Custom cabinetry and countertops</li>
+                                            <li>Plumbing and electrical upgrades</li>
+                                            <li>Lighting design and installation</li>
+                                            <li>Tile work and flooring</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 mb-4">
+                                <div class="service-detail-card">
+                                    <div class="service-detail-img">
+                                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                                            alt="Historic Restoration">
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <h4>Historic Restoration</h4>
+                                        <p>Preserve the character and charm of historic properties while updating them
+                                            for modern living.</p>
+                                        <ul class="mt-3">
+                                            <li>Period-appropriate materials</li>
+                                            <li>Structural reinforcement</li>
+                                            <li>Architectural detail preservation</li>
+                                            <li>Modern systems integration</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Management Tab -->
+                    <div class="tab-pane fade" id="management" role="tabpanel">
+                        <div class="row">
+                            <div class="col-lg-6 mb-4">
+                                <div class="service-detail-card">
+                                    <div class="service-detail-img">
+                                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                                            alt="Project Management">
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <h4>Project Management</h4>
+                                        <p>From concept to completion, our project management team ensures your
+                                            construction project stays on schedule, within budget, and meets all quality
+                                            standards.</p>
+                                        <ul class="mt-3">
+                                            <li>Budget planning and control</li>
+                                            <li>Schedule management</li>
+                                            <li>Quality assurance</li>
+                                            <li>Risk management</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 mb-4">
+                                <div class="service-detail-card">
+                                    <div class="service-detail-img">
+                                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                                            alt="Design & Build">
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <h4>Design & Build</h4>
+                                        <p>Our integrated design-build approach streamlines the construction process,
+                                            providing a single point of responsibility from initial design through
+                                            construction.</p>
+                                        <ul class="mt-3">
+                                            <li>Architectural design</li>
+                                            <li>Engineering services</li>
+                                            <li>Permitting assistance</li>
+                                            <li>Construction coordination</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Services Section -->
+    <div class="section-bg">
+        <div class="container">
+            <h2 class="section-title">Our Complete Service Portfolio</h2>
+            <div class="row">
+                <!-- Row 1 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h4>Residential Construction</h4>
+                            <p>Custom homes, luxury estates, multi-family housing, and sustainable residential
+                                developments.</p>
+                            <a href="#residential" class="btn btn-primary mt-3">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h4>Commercial Construction</h4>
+                            <p>Office buildings, retail centers, industrial facilities, and institutional buildings.</p>
+                            <a href="#commercial" class="btn btn-primary mt-3">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h4>Renovation & Remodeling</h4>
+                            <p>Complete home renovations, kitchen/bath remodels, historic restoration, and commercial
+                                tenant improvements.</p>
+                            <a href="#renovation" class="btn btn-primary mt-3">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h4>Project Management</h4>
+                            <p>Comprehensive project oversight from planning and design to construction and closeout.
+                            </p>
+                            <a href="#management" class="btn btn-primary mt-3">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-drafting-compass"></i>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h4>Design & Build</h4>
+                            <p>Integrated architectural design and construction services for seamless project delivery.
+                            </p>
+                            <a href="#management" class="btn btn-primary mt-3">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h4>Sustainable Construction</h4>
+                            <p>Eco-friendly building practices, energy-efficient systems, and green building
+                                certifications.</p>
+                            <a href="#contact" class="btn btn-primary mt-3">Inquire Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Our Process Section -->
+    <div class="section-white">
+        <div class="container">
+            <h2 class="section-title">Our Construction Process</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h4>Consultation & Planning</h4>
+                        <p>We begin with a detailed consultation to understand your vision, requirements, and budget.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h4>Design & Engineering</h4>
+                        <p>Our architects and engineers create detailed plans that balance aesthetics, functionality,
+                            and budget.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h4>Construction & Management</h4>
+                        <p>Our skilled team executes the plan with precision while maintaining strict quality and safety
+                            standards.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h4>Final Inspection & Handover</h4>
+                        <p>We conduct thorough inspections and walkthroughs before handing over your completed project.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="section-bg">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            How long does a typical construction project take?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Project timelines vary based on scope, size, and complexity. A residential renovation
+                                might take 2-4 months, while a custom home build typically requires 6-12 months.
+                                Commercial projects can range from 4 months for smaller builds to 18+ months for large
+                                developments. We provide detailed timelines during the planning phase.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            Do you provide design services along with construction?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we offer comprehensive design-build services. Our team includes architects, interior
+                                designers, and engineers who work collaboratively to create designs that are both
+                                beautiful and buildable. This integrated approach saves time, reduces costs, and ensures
+                                better coordination between design and construction phases.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            What is your approach to budgeting and cost management?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We believe in transparent budgeting. After initial consultation, we provide detailed cost
+                                estimates. Once approved, we maintain strict budget controls throughout the project. We
+                                also offer value engineering options to help achieve your goals within your budget
+                                constraints. Any change orders are clearly documented and approved before proceeding.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            How do you ensure quality during construction?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Quality assurance is integral to our process. We implement regular inspections at
+                                multiple stages, use only high-quality materials from reputable suppliers, and employ
+                                skilled craftsmen with extensive experience. Our project managers conduct daily site
+                                inspections, and we have a multi-level quality control process that includes third-party
+                                inspections for critical phases.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            Are you licensed and insured?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, BuildMaster Construction is fully licensed, bonded, and insured. We carry
+                                comprehensive liability insurance and workers' compensation coverage for all our
+                                employees. Our licenses are current and we comply with all local, state, and federal
+                                regulations. We can provide documentation of our credentials upon request.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section" id="contact">
+        <div class="container">
+            <h2>Ready to Start Your Construction Project?</h2>
+            <p>Contact us today for a free consultation and quote. Our experts are ready to discuss your project
+                requirements and provide tailored solutions.</p>
+            <a href="contact.html" class="btn btn-primary me-3">Get Free Quote</a>
+            <a href="tel:+15551234567" class="btn btn-secondary">Call Now: (555) 123-4567</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <a href="index.html" class="footer-logo">BuildMaster</a>
+                    <p>Building excellence since 1995. We specialize in residential, commercial, and industrial
+                        construction with a commitment to quality, safety, and client satisfaction.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Quick Links</h5>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="services.html">Services</a></li>
+                            <li><a href="projects.html">Projects</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Our Services</h5>
+                        <ul>
+                            <li><a href="services.html#residential">Residential Construction</a></li>
+                            <li><a href="services.html#commercial">Commercial Construction</a></li>
+                            <li><a href="services.html#renovation">Renovation & Remodeling</a></li>
+                            <li><a href="services.html#management">Project Management</a></li>
+                            <li><a href="services.html">Sustainable Construction</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="footer-links">
+                        <h5>Contact Info</h5>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt me-2"></i>123 Construction Ave</li>
+                            <li><i class="fas fa-phone me-2"></i>(555) 123-4567</li>
+                            <li><i class="fas fa-envelope me-2"></i>info@buildmaster.com</li>
+                            <li><i class="fas fa-clock me-2"></i>Mon-Fri: 8AM-6PM</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="copyright">
+                        <p>&copy; 2025 BuildMaster Construction. All Rights Reserved. | Designed with <i
+                                class="fas fa-heart" style="color: #FFD700;"></i> for the construction industry.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+
+                    if (targetId === '#') return;
+
+                    e.preventDefault();
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Make navbar sticky on scroll
+            window.addEventListener('scroll', function () {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 100) {
+                    navbar.classList.add('navbar-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-scrolled');
+                }
+            });
+
+            // Initialize navbar as sticky
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('navbar-scrolled');
+            }
+
+            // Initialize Bootstrap tabs
+            const triggerTabList = document.querySelectorAll('#serviceTab button');
+            triggerTabList.forEach(triggerEl => {
+                const tabTrigger = new bootstrap.Tab(triggerEl);
+                triggerEl.addEventListener('click', event => {
+                    event.preventDefault();
+                    tabTrigger.show();
+                });
+            });
+        });
+
+        // FAQ toggle function
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('i');
+
+            // Toggle active class on question
+            element.classList.toggle('active');
+
+            // Toggle show class on answer
+            answer.classList.toggle('show');
+
+            // Rotate icon
+            if (icon.classList.contains('fa-chevron-down')) {
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+
+            // Close other FAQs
+            const allQuestions = document.querySelectorAll('.faq-question');
+            allQuestions.forEach(question => {
+                if (question !== element) {
+                    question.classList.remove('active');
+                    const otherAnswer = question.nextElementSibling;
+                    otherAnswer.classList.remove('show');
+                    const otherIcon = question.querySelector('i');
+                    otherIcon.classList.remove('fa-chevron-up');
+                    otherIcon.classList.add('fa-chevron-down');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
